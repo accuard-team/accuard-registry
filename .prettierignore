@@ -1,0 +1,3 @@
+pnpm-lock.yaml
+registry/*.json
+!registry/keys.json

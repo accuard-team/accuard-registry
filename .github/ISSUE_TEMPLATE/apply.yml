@@ -1,0 +1,117 @@
+name: Apply for a listing
+description: Ask for your project's contracts to be listed in the Accuard registry.
+title: 'Listing: <project name>'
+labels: ['application']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before you submit, publish the proof file on your own website
+        ([what it is and how](https://github.com/accuard-team/accuard-registry#1-publish-the-proof-file)).
+        The checks run automatically a minute after you submit and report back in a comment.
+        Editing this issue runs them again.
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+      description: As your users know it. Printable ASCII only.
+      placeholder: Example Staking
+    validations:
+      required: true
+  - type: input
+    id: slug
+    attributes:
+      label: Slug
+      description: A short id. Lower-case letters, digits and dashes, 3 to 40 characters.
+      placeholder: example-staking
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - dex
+        - lending
+        - bridge
+        - token
+        - launchpad
+        - payments
+        - wallet
+        - infrastructure
+        - other
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Website
+      description: Must be https. This host has to serve /.well-known/accuard.json.
+      placeholder: https://staking.example
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: One or two plain sentences on what the project does.
+    validations:
+      required: true
+  - type: dropdown
+    id: chain
+    attributes:
+      label: Chain
+      options:
+        - Robinhood Chain mainnet (4663)
+    validations:
+      required: true
+  - type: input
+    id: security
+    attributes:
+      label: Security contact
+      description: An https URL or an email address where a security problem can be reported.
+    validations:
+      required: true
+  - type: textarea
+    id: contracts
+    attributes:
+      label: Contracts
+      description: |
+        One block per contract. The first line is `address | label`. Under it, one line per
+        function an AI agent is meant to call: `signature | what it does`. Leave the functions
+        out to list a contract by name only. Token transfers, approvals and admin functions
+        cannot be listed.
+      placeholder: |
+        0x1111111111111111111111111111111111111111 | Staking pool
+        stake(uint256 amount) | Stake tokens in the pool.
+        unstake(uint256 amount) | Take staked tokens back out.
+
+        0x2222222222222222222222222222222222222222 | Rewards
+        claim() | Claim the rewards earned so far.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: audits
+    attributes:
+      label: Audits
+      description: 'Optional. One per line: `firm | https link to the report`.'
+      render: text
+  - type: textarea
+    id: control
+    attributes:
+      label: Control proofs
+      description: |
+        Optional, and it speeds up review. One per line: `contract | signer | signature`, where
+        the signer is the contract's `owner()` or proxy admin and the signature is over the
+        message given in the README.
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I am authorised to apply for this project, and the contracts above are its own.
+          required: true
+        - label: I understand a listing is suspended if a listed contract's code changes.
+          required: true

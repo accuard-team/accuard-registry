@@ -1,0 +1,10 @@
+{
+  "keys": [
+    {
+      "alg": "ed25519",
+      "publicKey": "bb457edefc9a089d8ee05f6cc819133b3ea543804ee3f462a8d067b8f4914194",
+      "since": "2026-12-20",
+      "note": "Accuard registry signing key 1"
+    }
+  ]
+}

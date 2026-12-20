@@ -1,0 +1,28 @@
+{
+  "name": "accuard-registry",
+  "private": true,
+  "description": "The Accuard project registry: verified contracts on Robinhood Chain that AI-agent firewalls can recognise.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "registry": "node src/cli.ts",
+    "check": "node src/cli.ts check",
+    "test": "node --test \"test/**/*.test.ts\"",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "viem": "2.58.13",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3"
+  }
+}

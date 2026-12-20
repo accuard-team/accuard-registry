@@ -1,0 +1,33 @@
+{
+  "format": "project-manifest/1",
+  "slug": "accuard",
+  "name": "Accuard",
+  "category": "infrastructure",
+  "website": "https://accuard.sh",
+  "description": "A firewall between an AI agent and its wallet. These are the shared on-chain guard contracts.",
+  "chainId": 4663,
+  "securityContact": "https://github.com/accuard-team/accuard-contracts/security/advisories/new",
+  "contracts": [
+    {
+      "address": "0x17dc3B96a99B92Ec11CAd3178D292bEaC997b98F",
+      "label": "LockdownRegistry",
+      "functions": [
+        {
+          "signature": "raise(address delegator, uint8 to)",
+          "description": "Raise an account's lockdown level. Can only make it stricter."
+        },
+        {
+          "signature": "heartbeat(address delegator)",
+          "description": "Tell the registry the firewall is alive, which keeps the dead-man switch from tripping."
+        }
+      ]
+    },
+    {
+      "address": "0x55F353EAAA0ce8c3348A2Ac49e55BD3FEAC3261B",
+      "label": "AccuardModuleFactory",
+      "functions": []
+    }
+  ],
+  "audits": [],
+  "controlProofs": []
+}

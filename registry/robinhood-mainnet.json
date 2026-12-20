@@ -1,0 +1,17 @@
+{
+  "payload": {
+    "format": "project-registry/1",
+    "chainId": 4663,
+    "sequence": 1,
+    "issuedAt": "2026-12-20T09:15:40.810Z",
+    "expiresAt": "2027-02-03T09:15:40.810Z",
+    "projects": []
+  },
+  "signatures": [
+    {
+      "alg": "ed25519",
+      "publicKey": "bb457edefc9a089d8ee05f6cc819133b3ea543804ee3f462a8d067b8f4914194",
+      "signature": "c74b47c0e07e4121c192c3f950a4fae0a02c6130791dfc0f044d34da8a184d1731516d84b9d23ebf74a16edd3fefe06a85b2a8e4e434795f6910ad7c0a0b3908"
+    }
+  ]
+}

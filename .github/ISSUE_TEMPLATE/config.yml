@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/accuard-team/accuard-registry/security/advisories/new
+    about: Report a wrongly listed contract or a flaw in the checks privately.
