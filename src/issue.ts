@@ -31,8 +31,13 @@ export function manifestFromIssue(body: string): Record<string, unknown> {
   flush();
   const get = (name: string) => sections.get(name) ?? '';
 
+  // The form asks for a chain only when the registry covers more than one.
   const chainText = get('chain');
-  const chain = Object.values(CHAINS).find((c) => chainText.includes(String(c.id)));
+  const chains = Object.values(CHAINS);
+  const chain =
+    chainText === '' && chains.length === 1
+      ? chains[0]
+      : chains.find((c) => chainText.includes(String(c.id)));
 
   return {
     format: 'project-manifest/1',

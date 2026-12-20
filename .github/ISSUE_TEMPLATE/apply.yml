@@ -14,7 +14,7 @@ body:
     id: name
     attributes:
       label: Project name
-      description: As your users know it. Printable ASCII only.
+      description: As your users know it. Printable ASCII only. Listings are for Robinhood Chain mainnet (4663).
       placeholder: Example Staking
     validations:
       required: true
@@ -47,15 +47,6 @@ body:
     attributes:
       label: Description
       description: One or two plain sentences on what the project does.
-    validations:
-      required: true
-  - type: dropdown
-    id: chain
-    attributes:
-      label: Chain
-      options:
-        - Robinhood Chain mainnet (4663)
-      default: 0
     validations:
       required: true
   - type: input
