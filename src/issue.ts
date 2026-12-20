@@ -10,7 +10,11 @@ export function manifestFromIssue(body: string): Record<string, unknown> {
   let lines: string[] = [];
   const flush = () => {
     if (heading !== null) {
-      const text = lines.join('\n').trim();
+      // A text area with `render` set arrives wrapped in a code fence; drop the fence lines.
+      const text = lines
+        .filter((l) => !/^\s*```/.test(l))
+        .join('\n')
+        .trim();
       sections.set(heading, text === '_No response_' ? '' : text);
     }
   };
