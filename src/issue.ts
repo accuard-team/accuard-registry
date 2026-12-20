@@ -38,7 +38,7 @@ export function manifestFromIssue(body: string): Record<string, unknown> {
     format: 'project-manifest/1',
     slug: get('slug'),
     name: get('project name'),
-    category: get('category'),
+    category: get('category').toLowerCase(),
     website: get('website'),
     description: get('description').replace(/\s+/g, ' '),
     chainId: chain?.id ?? 0,

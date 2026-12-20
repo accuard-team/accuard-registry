@@ -125,7 +125,7 @@ test('an application issue becomes a manifest', () => {
     '',
     '### Category',
     '',
-    'other',
+    'Other',
     '',
     '### Website',
     '',

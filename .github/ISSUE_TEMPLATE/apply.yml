@@ -26,20 +26,12 @@ body:
       placeholder: example-staking
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: category
     attributes:
       label: Category
-      options:
-        - dex
-        - lending
-        - bridge
-        - token
-        - launchpad
-        - payments
-        - wallet
-        - infrastructure
-        - other
+      description: 'One of: dex, lending, bridge, token, launchpad, payments, wallet, infrastructure, other.'
+      placeholder: dex
     validations:
       required: true
   - type: input
@@ -63,6 +55,7 @@ body:
       label: Chain
       options:
         - Robinhood Chain mainnet (4663)
+      default: 0
     validations:
       required: true
   - type: input
